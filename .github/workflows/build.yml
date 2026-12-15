@@ -1,4 +1,4 @@
-name: Build EdgeBloom
+name: Build Auto Deco
 
 on:
   push:
@@ -31,6 +31,20 @@ jobs:
       - name: Download source code
         uses: actions/checkout@v4
 
+      - name: Clean old CMake cache
+        shell: bash
+        run: |
+          rm -rf build
+          rm -rf CMakeFiles
+          rm -rf _deps
+          rm -f CMakeCache.txt
+          rm -f cmake_install.cmake
+          rm -f Makefile
+          rm -f build.ninja
+          rm -f .ninja_deps
+          rm -f .ninja_log
+          echo "Old CMake cache removed successfully."
+
       - name: Compile Geometry Dash Mod
         id: geode-build
         uses: geode-sdk/build-geode-mod@main
@@ -41,7 +55,7 @@ jobs:
       - name: Upload Compiled Mod
         uses: actions/upload-artifact@v4
         with:
-          name: EdgeBloom-${{ matrix.target }}
+          name: AutoDeco-${{ matrix.target }}
           path: |
             ${{ steps.geode-build.outputs.build-output }}/*.geode
             build/**/*.geode

@@ -1,0 +1,9 @@
+{
+  "geode": "6.1.0",
+  "gd": { "win": "2.2091", "mac": "2.2091", "android": "2.2091", "ios": "2.2091" },
+  "id": "edgebloom.auto_deco",
+  "name": "EdgeBloom Auto Deco",
+  "developer": "EdgeBloom",
+  "version": "v2.0.0",
+  "description": "Generate editable edge and inset patterns on grid platforms."
+}

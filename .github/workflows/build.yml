@@ -1,0 +1,49 @@
+name: Build EdgeBloom
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: Win64
+
+          - os: ubuntu-latest
+            target: Android64
+
+          - os: ubuntu-latest
+            target: Android32
+
+          - os: macos-latest
+            target: MacOS
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Compile Geometry Dash Mod
+        id: geode-build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: ${{ matrix.target }}
+
+      - name: Upload Compiled Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: EdgeBloom-${{ matrix.target }}
+          path: |
+            ${{ steps.geode-build.outputs.build-output }}/*.geode
+            build/**/*.geode
+          if-no-files-found: error
+          retention-days: 30
